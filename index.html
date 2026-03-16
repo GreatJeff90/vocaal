@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocaal | Social Media Rewired</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap');
+        
+        :root {
+            --lemon: #D1FF26;
+            --vBlue: #0055FF;
+            --bg: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #1a1a1a;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Grainy Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.02;
+            z-index: 9999;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(#0055ff08 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-lemon {
+            background: var(--lemon);
+            box-shadow: 0 10px 20px rgba(209, 255, 38, 0.2);
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px #1a1a1a;
+            color: transparent;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        /* Audio Wave Animation */
+        .wave-bar {
+            width: 4px;
+            background: var(--vBlue);
+            border-radius: 10px;
+            animation: wave-grow 1.2s ease-in-out infinite;
+        }
+
+        @keyframes wave-grow {
+            0%, 100% { height: 8px; }
+            50% { height: 32px; }
+        }
+
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lemon: '#D1FF26',
+                        vBlue: '#0055FF',
+                        softGray: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="selection:bg-vBlue selection:text-white">
+
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-[200] translate-x-full flex flex-col p-10">
+        <div class="flex justify-end">
+            <button onclick="toggleMenu()" class="text-white"><i data-lucide="x" class="w-10 h-10"></i></button>
+        </div>
+        <div class="flex flex-col gap-8 mt-20">
+            <a href="#tech" onclick="toggleMenu()" class="text-white text-4xl font-black italic uppercase">Technology</a>
+            <a href="#features" onclick="toggleMenu()" class="text-white text-4xl font-black italic uppercase">Features</a>
+            <a href="#safety" onclick="toggleMenu()" class="text-white text-4xl font-black italic uppercase">Safety</a>
+            <button class="btn-lemon mt-10 w-full py-5 rounded-2xl font-black uppercase tracking-widest">Download Now</button>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-[100] glass-nav">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 md:h-24 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-black rounded-xl flex items-center justify-center">
+                    <div class="w-1.5 h-4 md:w-2 md:h-5 bg-lemon rounded-full rotate-12"></div>
+                </div>
+                <span class="text-xl md:text-2xl font-[900] tracking-tighter uppercase italic">VOCAAL</span>
+            </div>
+            
+            <div class="hidden md:flex gap-10 lg:gap-12 text-[10px] font-bold uppercase tracking-[0.25em] text-gray-500">
+                <a href="#tech" class="hover:text-vBlue transition-colors">Technology</a>
+                <a href="#features" class="hover:text-vBlue transition-colors">Features</a>
+                <a href="#safety" class="hover:text-vBlue transition-colors">Safety</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="hidden sm:block bg-black text-white px-6 md:px-8 py-3 rounded-full font-bold text-[10px] uppercase tracking-widest hover:bg-vBlue transition-all">
+                    Download
+                </button>
+                <button onclick="toggleMenu()" class="md:hidden text-black p-2">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center hero-pattern pt-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full py-20 md:py-32">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/5 bg-white mb-8 shadow-sm animate__animated animate__fadeIn">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vBlue opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-vBlue"></span>
+                    </span>
+                    <span class="text-[9px] md:text-[10px] font-black tracking-[0.2em] uppercase text-black">Vocaal Protocol 2.0 is Live</span>
+                </div>
+                
+                <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-[130px] font-[900] leading-[0.9] tracking-tighter mb-8 md:mb-12 animate__animated animate__fadeInUp">
+                    LESS NOISE.<br>
+                    <span class="text-vBlue italic">MORE VOICE.</span>
+                </h1>
+                
+                <p class="text-gray-500 text-lg md:text-2xl lg:text-3xl max-w-3xl mx-auto mb-12 md:mb-16 leading-tight md:leading-relaxed font-medium animate__animated animate__fadeInUp animate__delay-1s px-4">
+                    We've stripped away the feeds and algorithms. A streamlined audio protocol for faster human connection.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6 animate__animated animate__fadeInUp animate__delay-1s">
+                    <button class="btn-lemon px-10 py-5 md:px-12 md:py-6 rounded-2xl font-[900] text-xs md:text-sm tracking-widest uppercase flex items-center justify-center gap-4 transition-all hover:-translate-y-1">
+                        <i data-lucide="apple" class="w-5 h-5"></i> App Store
+                    </button>
+                    <button class="bg-white border-2 border-black/5 hover:border-black/20 px-10 py-5 md:px-12 md:py-6 rounded-2xl font-[900] text-xs md:text-sm tracking-widest uppercase flex items-center justify-center gap-4 transition-all shadow-sm">
+                        <i data-lucide="play" class="w-5 h-5"></i> Play Store
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-y border-black/5 bg-white py-6 md:py-8 overflow-hidden">
+        <div class="animate-marquee">
+            <div class="flex items-center gap-12 md:gap-24 px-12">
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Latency</span>
+                    <span class="text-vBlue font-black italic">12ms</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Active Nodes</span>
+                    <span class="text-black font-black italic">14,209</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Loss</span>
+                    <span class="text-lemon font-black italic">0.00%</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Protocol</span>
+                    <span class="text-vBlue font-black italic">V-P2P</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Latency</span>
+                    <span class="text-vBlue font-black italic">12ms</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Nodes</span>
+                    <span class="text-black font-black italic">14,209</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="py-24 md:py-48 bg-white px-6 md:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-32 items-center reveal">
+                <div class="order-2 lg:order-1">
+                    <h2 class="text-4xl md:text-6xl lg:text-7xl font-[900] tracking-tighter leading-[0.9] mb-8">
+                        BUILT ON THE <br>
+                        <span class="text-outline">5TH PILLAR.</span>
+                    </h2>
+                    <p class="text-gray-500 text-lg md:text-xl leading-relaxed mb-10">
+                        Our proprietary Nano-Compression technology allows for HD audio streaming using 90% less data. Social audio that works in dead zones.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-3xl md:text-4xl font-black text-vBlue mb-2">0.2s</div>
+                            <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400">End-to-end Latency</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl font-black text-lemon mb-2">-90%</div>
+                            <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400">Data Consumption</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="aspect-square bg-softGray rounded-[3rem] md:rounded-[4rem] flex items-center justify-center p-12 border border-black/5">
+                        <div class="flex items-end gap-2 h-16 md:h-24">
+                            <div class="wave-bar" style="animation-delay: 0.1s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.3s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.5s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.2s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.4s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.6s"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="safety" class="py-24 md:py-48 bg-softGray px-6 md:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8 reveal">
+                <h2 class="text-5xl md:text-6xl font-black tracking-tighter">IRONCLAD<br><span class="text-vBlue">PRIVACY.</span></h2>
+                <p class="text-gray-500 max-w-sm font-medium text-lg">Your voice is yours. We ensure it never exists on a permanent server.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="md:col-span-2 bento-card p-8 md:p-12 rounded-[2.5rem] reveal bg-black text-white">
+                    <i data-lucide="fingerprint" class="text-lemon w-10 h-10 mb-6"></i>
+                    <h3 class="text-2xl md:text-3xl font-black mb-4 italic">Biometric Keys</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">No passwords. Just a unique cryptographic hash tied to your device's hardware enclave.</p>
+                </div>
+                <div class="bento-card p-8 md:p-12 rounded-[2.5rem] reveal">
+                    <i data-lucide="eye-off" class="text-vBlue w-8 h-8 mb-6"></i>
+                    <h3 class="text-lg font-black mb-3 uppercase">Zero Logs</h3>
+                    <p class="text-gray-500 text-sm">Metadata is stripped at the protocol level. We don't track your network.</p>
+                </div>
+                <div class="bento-card p-8 md:p-12 rounded-[2.5rem] reveal">
+                    <i data-lucide="timer" class="text-vBlue w-8 h-8 mb-6"></i>
+                    <h3 class="text-lg font-black mb-3 uppercase">Vanishing</h3>
+                    <p class="text-gray-500 text-sm">Audio packets are overwritten immediately after playback. No footprint.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-48 px-6">
+        <div class="max-w-5xl mx-auto bg-black rounded-[3rem] md:rounded-[4rem] p-10 md:p-20 text-center text-white relative overflow-hidden reveal">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-vBlue blur-[120px] opacity-20"></div>
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-7xl font-black italic mb-8">READY TO <span class="text-lemon">TALK?</span></h2>
+                <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-md mx-auto">Join the next generation of human-centric audio.</p>
+                <button class="btn-lemon w-full sm:w-auto px-12 py-5 rounded-2xl font-black text-sm md:text-lg hover:scale-105 transition-all">
+                    RESERVE YOUR HANDLE
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 md:py-24 px-6 md:px-10 border-t border-black/5 bg-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 md:gap-20">
+            <div class="sm:col-span-2">
+                <div class="flex items-center gap-3">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-black rounded-xl flex items-center justify-center">
+                    <div class="w-1.5 h-4 md:w-2 md:h-5 bg-lemon rounded-full rotate-12"></div>
+                </div>
+                <span class="text-xl md:text-2xl font-[900] tracking-tighter uppercase italic">VOCAAL</span>
+            </div>
+                <p class="text-gray-400 max-w-xs leading-relaxed text-sm">
+                    Engineering high-fidelity intimacy. Designed in London.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-black text-[10px] uppercase tracking-widest text-black">Platform</h4>
+                <div class="flex flex-col gap-3 text-sm text-gray-500 font-medium">
+                    <a href="#" class="hover:text-vBlue transition-colors">iOS App</a>
+                    <a href="#" class="hover:text-vBlue transition-colors">Android App</a>
+                    <a href="#" class="hover:text-vBlue transition-colors">Vocaal Web</a>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-black text-[10px] uppercase tracking-widest text-black">Legal</h4>
+                <div class="flex flex-col gap-3 text-sm text-gray-500 font-medium">
+                    <a href="#" class="hover:text-vBlue transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-vBlue transition-colors">Terms</a>
+                    <a href="#" class="hover:text-vBlue transition-colors">Whitepaper</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-black/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-[10px] font-bold text-gray-400 tracking-[0.2em] uppercase">© 2026 Vocaal Labs Inc.</p>
+            <div class="flex gap-8">
+                <i data-lucide="twitter" class="w-4 h-4 text-gray-400 hover:text-black cursor-pointer"></i>
+                <i data-lucide="instagram" class="w-4 h-4 text-gray-400 hover:text-black cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+        }
+    </script>
+</body>
+</html>
